@@ -11,5 +11,5 @@ public:
 
 private:
     static void parseName(const std::string& raw_name, Person& person);
-    static void parseDate(const std::string& raw_date, Event& event);
+    static void parseDate(const std::string& raw_date, LifeEvent& event);
 };

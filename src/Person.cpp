@@ -18,3 +18,31 @@ std::ostream& operator<<(std::ostream& os, const Family& f){
                   << ", Children: " << f.children_ids.size();
     return os;
 }
+
+std::string LifeEvent::str() const{
+    std::string desc = "";
+    desc += type;
+    if(description != "") desc += ": " + description;
+    if(raw_date != "") desc += ", " + raw_date;
+    if(place != "") desc += ", " + place;
+    return desc;
+}
+
+std::string Person::str() const{
+    std::stringstream desc;
+    if(given_names == "") desc << "Nienane";
+    else desc << given_names;
+
+    desc << " " << surname;
+    if (birth && birth->year) {
+        desc << " (ur. " << static_cast<int>(*birth->year);
+    }
+    else desc << "(ur. ???";
+    if (death) {
+        if(death->year) desc << " - zm. " << static_cast<int>(*death->year);
+        else desc << " - zm. ??? ";
+    }
+    desc << ")";
+
+    return desc.str();
+}

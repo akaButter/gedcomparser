@@ -10,7 +10,7 @@ enum Gender{
     FEMALE,
     OTHER
 };
-struct Event {
+struct LifeEvent {
     std::string type{};
     std::string description{};
     std::string raw_date{};
@@ -18,6 +18,9 @@ struct Event {
 
     std::optional<std::chrono::year> year{};
     std::optional<std::chrono::year_month_day> exact_date{};
+
+    public:
+        std::string str() const;
 };
 struct Person {
     std::string id;
@@ -26,22 +29,23 @@ struct Person {
     std::string chosen_surname;
     Gender gender = Gender::OTHER;
 
-    std::optional<Event> birth;
-    std::optional<Event> death;
-    std::vector<Event> other_events;
+    std::optional<LifeEvent> birth;
+    std::optional<LifeEvent> death;
+    std::vector<LifeEvent> other_events;
 
     std::optional<std::string> child_in_family_id;
     std::vector<std::string> spouse_in_family_ids;
 
     public:
         friend std::ostream& operator<<(std::ostream& os, const Person& p);
+        std::string str() const;
 };
 
 struct Family {
     std::string id;
     std::optional<std::string> partner1_id;
     std::optional<std::string> partner2_id;
-    std::optional<Event> marriage;
+    std::optional<LifeEvent> marriage;
     std::vector<std::string> children_ids;
     public:
         friend std::ostream& operator<<(std::ostream& os, const Family& f);

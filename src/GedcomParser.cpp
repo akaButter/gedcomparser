@@ -16,7 +16,7 @@ std::expected<GedcomData, std::string> GedcomParser::parseFile(const std::filesy
 
     Person* current_person = nullptr;
     Family* current_family = nullptr;
-    Event* current_event = nullptr;
+    LifeEvent* current_event = nullptr;
 
     while (std::getline(file, line)) {
         ++line_number;
@@ -76,17 +76,17 @@ std::expected<GedcomData, std::string> GedcomParser::parseFile(const std::filesy
                     else if (value == "F") current_person->gender = Gender::FEMALE;
                     else current_person->gender = Gender::OTHER;
                 } else if (token1 == "BIRT") {
-                    current_person->birth = Event{.type = "BIRT"};
+                    current_person->birth = LifeEvent{.type = "BIRT"};
                     current_event = &(*current_person->birth);
                 } else if (token1 == "DEAT") {
-                    current_person->death = Event{.type = "DEAT"};
+                    current_person->death = LifeEvent{.type = "DEAT"};
                     current_event = &(*current_person->death);
                 } else if (token1 == "FAMC") {
                     current_person->child_in_family_id = value;
                 } else if (token1 == "FAMS") {
                     current_person->spouse_in_family_ids.push_back(value);
-                } else if (token1 == "EVEN" || token1 == "BURI" || token1 == "CHR") {
-                    current_person->other_events.push_back(Event{.type = token1, .description = value});
+                } else if (token1 != "" && token1 != "_UPD" && token1 != "RIN" && token1 != "_UID") {
+                    current_person->other_events.push_back(LifeEvent{.type = token1, .description = value});
                     current_event = &current_person->other_events.back();
                 }
             } else if(current_family) {
@@ -97,7 +97,7 @@ std::expected<GedcomData, std::string> GedcomParser::parseFile(const std::filesy
                 } else if (token1 == "CHIL") {
                     current_family->children_ids.push_back(value);
                 } else if (token1 == "MARR") {
-                    current_family->marriage = Event{.type = "MARR"};
+                    current_family->marriage = LifeEvent{.type = "MARR"};
                     current_event = &(*current_family->marriage);
                 }
             }
@@ -133,7 +133,7 @@ void GedcomParser::parseName(const std::string& raw_name, Person& person) {
     }
 }
 
-void GedcomParser::parseDate(const std::string& raw_date, Event& event) {
+void GedcomParser::parseDate(const std::string& raw_date, LifeEvent& event) {
     static const std::unordered_map<std::string, unsigned> months = {
         {"JAN", 1}, {"FEB", 2}, {"MAR", 3}, {"APR", 4},
         {"MAY", 5}, {"JUN", 6}, {"JUL", 7}, {"AUG", 8},
