@@ -131,13 +131,13 @@ public:
                 
                 std::string birth_str = "brak danych";
                 if (p.birth) {
-                    birth_str = p.birth->raw_date.empty() ? "znany rok" : p.birth->raw_date;
+                    birth_str = p.birth->raw_date.empty() ? "brak danych" : p.birth->raw_date;
                     if (!p.birth->place.empty()) birth_str += " (" + p.birth->place + ")";
                 }
 
                 std::string death_str = "brak danych / żyje";
                 if (p.death) {
-                    death_str = p.death->raw_date.empty() ? "znany rok" : p.death->raw_date;
+                    death_str = p.death->raw_date.empty() ? "brak danych - nie żyje" : p.death->raw_date;
                     if (!p.death->place.empty()) death_str += " (" + p.death->place + ")";
                 }
 

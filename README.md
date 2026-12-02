@@ -90,3 +90,12 @@ ctest --output-on-failure -C Debug
    * Wpisz fragment imienia, nazwiska lub ID w polu **Szukaj**, aby natychmiast przefiltrować listę osób.
    * Zaznacz wybraną osobę na liście po lewej stronie, aby wyświetlić jej daty życia i powiązania rodzinne w panelu po prawej.
    * Przełączaj zakładki na górnym pasku, aby przejść do modułów statystycznych oraz analizy COI.
+
+---
+
+## Użyte zagadanienia z kursu ,,Podstawy Zaawansowanego C++"
+
+* std::expected
+* std::ranges
+* std::views
+* std::chrono
