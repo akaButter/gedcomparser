@@ -42,11 +42,13 @@ FetchContent_MakeAvailable(ftxui googletest)
 
 set(LIB_SOURCES
     src/GedcomParser.cpp
-    src/DatabaseManager.cpp
     src/FamilyGraph.cpp
     src/Statistics.cpp
     src/Person.cpp
     src/UiApp.cpp
+    src/SearchTabUI.cpp
+    src/StatsTabUI.cpp
+    src/GraphTabUI.cpp
 )
 
 add_library(gedcomparser_lib STATIC ${LIB_SOURCES})
