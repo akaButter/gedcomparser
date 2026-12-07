@@ -71,6 +71,12 @@ cmake --build build --config Release
 
 ---
 
+## Przykładowe pliki gedcom
+
+W folderze `/data` znajdują się 2 przykładowe pliki gedcom. Plik `simple_gedcom.ged` został stworzony przeze mnie, natomiast `royal92.ged` został zaczerpnięty z repozytorium: https://github.com/arbre-app/public-gedcoms/tree/master.
+
+---
+
 ## Uruchamianie testów
 
 Projekt zawiera zestaw testów jednostkowych opartych o **GoogleTest** i zintegrowanych z **CTest**. Aby je uruchomić po skompilowaniu projektu:
@@ -95,7 +101,9 @@ ctest --output-on-failure -C Debug
 
 ## Użyte zagadanienia z kursu ,,Podstawy Zaawansowanego C++"
 
-* std::expected
-* std::ranges
-* std::views
-* std::chrono
+* `std::expected`- wyjątki, pliki: `FamilyGraph.hpp`, `GedcomParser.hpp`
+* `std::ranges` - użycie algorytmów, pliki: `FamilyGraph.cpp`, `Statistics.cpp`, pliki z UI
+* `std::views` - `Statistics.cpp`, pliki z UI
+* `std::chrono` - zapisywanie dat, pliki: `Person.hpp`, `GedcomParser.cpp`
+* `concept` - stworzenie HistoricalPersonRecord w `Statistics.hpp`
+
