@@ -13,10 +13,11 @@ Projekt łączy algorytmy grafowe, analizę statystyczną dat historycznych oraz
   * Ekran wczytywania pliku z walidacją ścieżki i raportowaniem błędów.
   * Wyszukiwarka osób filtrująca wyniki w czasie rzeczywistym po imieniu, nazwisku lub identyfikatorze.
   * Podgląd szczegółowych danych biograficznych oraz powiązań rodzinnych (`FAMC`, `FAMS`).
-* **Analiza grafowa i demograficzna (moduły analityczne):** <----- TODO
+* **Analiza grafowa i demograficzna (moduły analityczne):**
   * Reprezentacja drzewa genealogicznego jako grafu skierowanego (`Boost.Graph`).
   * Obliczanie współczynnika inbredu (**COI – Coefficient of Inbreeding**).
-  * Statystyki długości życia i różnic pokoleniowych z użyciem `std::chrono`.
+  * Statystyki długości życia z użyciem `std::chrono`, liczby dzieci w rodzinach oraz najczęstszych imion i nazwisk w drzewie.
+  * Wykazywanie stopnia pokrewieństwie wraz z ścieżką z grafu pomiędzy dwoma wybranymi osobami.
 
 
 ---
@@ -107,3 +108,6 @@ ctest --output-on-failure -C Debug
 * `std::chrono` - zapisywanie dat, pliki: `Person.hpp`, `GedcomParser.cpp`
 * `concept` - stworzenie HistoricalPersonRecord w `Statistics.hpp`
 
+## AI Policy
+
+AI było użyte do zrobienia tego projektu, głównie do pisania części UI oraz debugowania.
